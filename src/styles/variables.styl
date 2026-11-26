@@ -11,6 +11,9 @@ rainbow-dark = linear-gradient(to right, oklch(0.70 0.10 0), oklch(0.70 0.10 30)
 :root
   --radius-large 1rem
   --content-delay 150ms
+  --brand-primary #20EDED
+  --brand-secondary #2087ED
+  --brand-accent #20ED87
 
 /* An util to define variables that vary with light and dark mode */
 define(vars)
@@ -23,11 +26,15 @@ define(vars)
         {key}: value[1]
 
 define({
-  --primary: oklch(0.70 0.14 var(--hue)) oklch(0.75 0.14 var(--hue))
+  --primary: #087A7A var(--brand-primary)
+  --secondary: #1266B6 var(--brand-secondary)
+  --accent: #087F47 var(--brand-accent)
+  --text-body: #202428 #E6EDF3
+  --text-muted: #59636E #9BA8B4
   --page-bg: oklch(0.95 0.01 var(--hue)) oklch(0.16 0.014 var(--hue))
   --card-bg: white oklch(0.23 0.015 var(--hue))
 
-  --btn-content: oklch(0.55 0.12 var(--hue)) oklch(0.75 0.1 var(--hue))
+  --btn-content: var(--secondary)
 
   --btn-regular-bg: oklch(0.95 0.025 var(--hue)) oklch(0.33 0.035 var(--hue))
   --btn-regular-bg-hover: oklch(0.9 0.05 var(--hue)) oklch(0.38 0.04 var(--hue))
@@ -45,7 +52,7 @@ define({
 
   --deep-text: oklch(0.25 0.02 var(--hue))
 
-  --title-active: oklch(0.6 0.1 var(--hue))
+  --title-active: var(--secondary)
 
   --line-divider: black(0.08) white(0.08)
 
@@ -53,11 +60,11 @@ define({
   --meta-divider: black(0.2) white(0.2)
 
   --inline-code-bg: var(--btn-regular-bg)
-  --inline-code-color: var(--btn-content)
+  --inline-code-color: var(--primary)
   --selection-bg: oklch(0.90 0.05 var(--hue)) oklch(0.40 0.08 var(--hue))
-  --codeblock-selection: oklch(0.40 0.08 var(--hue))
-  --codeblock-bg: oklch(0.17 0.015 var(--hue)) oklch(0.17 0.015 var(--hue))
-  --codeblock-topbar-bg: oklch(0.3 0.02 var(--hue)) oklch(0.12 0.015 var(--hue))
+  --codeblock-selection: #B8EDED #164A4A
+  --codeblock-bg: #F6F8FA #0D1117
+  --codeblock-topbar-bg: #EAEFF3 #161B22
 
   --license-block-bg: black(0.03) var(--codeblock-bg)
 
@@ -84,9 +91,9 @@ define({
   --display-light-icon: 1 0
   --display-dark-icon: 0 1
 
-  --admonitions-color-tip: oklch(0.7 0.14 180) oklch(0.75 0.14 180)
-  --admonitions-color-note: oklch(0.7 0.14 250) oklch(0.75 0.14 250)
-  --admonitions-color-important: oklch(0.7 0.14 310) oklch(0.75 0.14 310)
+  --admonitions-color-tip: var(--accent)
+  --admonitions-color-note: var(--secondary)
+  --admonitions-color-important: var(--primary)
   --admonitions-color-warning: oklch(0.7 0.14 60) oklch(0.75 0.14 60)
   --admonitions-color-caution: oklch(0.6 0.2 25) oklch(0.65 0.2 25)
 

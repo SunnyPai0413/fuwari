@@ -1,0 +1,98 @@
+<script>
+	let mermaidModule: Promise<typeof import("mermaid")> | undefined;
+	let renderQueue = Promise.resolve();
+	let diagramId = 0;
+
+	async function renderDiagrams() {
+		if (!document.querySelector("pre.mermaid")) return;
+
+		const { default: mermaid } = await (mermaidModule ??= import("mermaid"));
+
+		const theme = document.documentElement.classList.contains("dark")
+			? "dark"
+			: "default";
+		mermaid.initialize({
+			startOnLoad: false,
+			securityLevel: "strict",
+			suppressErrorRendering: true,
+			theme,
+			fontFamily: "Roboto, sans-serif",
+		});
+		await document.fonts.ready;
+
+		for (const element of document.querySelectorAll<HTMLPreElement>("pre.mermaid")) {
+			if (element.dataset.mermaidTheme === theme) continue;
+
+			// Keep the definition in the DOM for theme changes and Swup's page cache.
+			const source = element.dataset.mermaidSource ?? element.textContent ?? "";
+			element.dataset.mermaidSource = source;
+			const id = `mermaid-diagram-${diagramId++}`;
+
+			try {
+				const { svg, bindFunctions } = await mermaid.render(id, source);
+				if (!element.isConnected) continue;
+
+				element.innerHTML = svg;
+				element.dataset.mermaidTheme = theme;
+				bindFunctions?.(element);
+			} catch (error) {
+				element.textContent = source;
+				delete element.dataset.mermaidTheme;
+				console.error("Failed to render Mermaid diagram:", error);
+			}
+		}
+	}
+
+	function scheduleRender() {
+		// Serialize renders because Mermaid's theme configuration is shared.
+		renderQueue = renderQueue.then(renderDiagrams).catch((error) => {
+			mermaidModule = undefined;
+			console.error("Failed to load Mermaid:", error);
+		});
+	}
+
+	function setupSwup() {
+		window.swup.hooks.on("page:view", scheduleRender);
+	}
+
+	if (window.swup?.hooks) {
+		setupSwup();
+	} else {
+		document.addEventListener("swup:enable", setupSwup, { once: true });
+	}
+
+	let dark = document.documentElement.classList.contains("dark");
+	new MutationObserver(() => {
+		const nextDark = document.documentElement.classList.contains("dark");
+		if (dark !== nextDark) {
+			dark = nextDark;
+			scheduleRender();
+		}
+	}).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["class"],
+	});
+
+	scheduleRender();
+</script>
+
+<style is:global>
+	.custom-md pre.mermaid {
+		margin: 1rem 0;
+		padding: 1rem;
+		overflow-x: auto;
+		border-radius: 0.75rem;
+		background: var(--codeblock-bg);
+		color: var(--tw-prose-body);
+	}
+
+	.custom-md pre.mermaid[data-mermaid-theme] {
+		white-space: normal;
+	}
+
+	.custom-md pre.mermaid svg {
+		display: block;
+		height: auto;
+		margin-inline: auto;
+	}
+</style>

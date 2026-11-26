@@ -78,10 +78,10 @@
     }
 
     .text-90 {
-        @apply text-black/90 dark:text-white/90
+        color: var(--text-body);
     }
     .text-75 {
-        @apply text-black/75 dark:text-white/75
+        color: var(--text-body);
     }
     .text-50 {
         @apply text-black/50 dark:text-white/50
@@ -108,8 +108,12 @@
         dark:bg-[oklch(0.30_0.02_var(--hue))] dark:hover:bg-[oklch(0.35_0.03_var(--hue))] dark:active:bg-[oklch(0.40_0.03_var(--hue))]
     }
     .btn-regular-dark.success {
-        @apply bg-[oklch(0.75_0.14_var(--hue))] dark:bg-[oklch(0.75_0.14_var(--hue))]
+        background-color: var(--brand-accent);
     }
+}
+
+body {
+    color: var(--text-body);
 }
 
 .custom-md img, #post-cover img {
@@ -138,4 +142,12 @@
 
 .collapsed {
     height: var(--collapsedHeight);
+}
+
+/* Keep existing metadata and helper text readable in both themes. */
+:root body :is(.text-50, .text-30, .text-25,
+    .text-black\/25, .text-black\/30, .text-black\/50,
+    .dark\:text-white\/25, .dark\:text-white\/30, .dark\:text-white\/50,
+    .text-neutral-400, .text-neutral-500) {
+    color: var(--text-muted);
 }
